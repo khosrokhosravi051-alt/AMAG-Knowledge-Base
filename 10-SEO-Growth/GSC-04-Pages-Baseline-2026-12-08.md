@@ -132,3 +132,98 @@ HTML ذخیره‌شده همان صفحه نیز `meta robots index, follow` و
 7. بررسی وضعیت Crawled و Discovered برای مسیرهای مختلف، نه صرفاً ۱۰ نمونه اول.
 
 **وضعیت سند:** خط مبنای اولیه Pages ثبت شد. ممیزی دسته‌ها و تشخیص مشکلات واقعی پس از بررسی نمونه URLها انجام می‌شود.
+
+
+## 8. بررسی نمونه‌های Page with redirect — 2026-12-08
+
+برای تشخیص ماهیت 480,974 URL ثبت‌شده در این دسته، سه نمونه از فهرست Examples در GSC بررسی شد. هر سه URL مبدأ در گزارش URL Inspection با وضعیت `Page with redirect` نمایش داده شدند.
+
+### نمونه اول: مسیر Account و اختلاف اسلش
+
+**URL مبدأ:**
+`https://amagestate.com/account/01KE3WMM44JP51M6RSFWGHSTSX`
+
+- وضعیت: URL is not on Google؛ Page with redirect
+- Last crawl: 2026-12-06 07:18:25
+- Crawl allowed: Yes؛ Page fetch: Successful؛ Indexing allowed: Yes
+- User-declared canonical و Google-selected canonical: نسخه دارای اسلش انتهایی
+- Referring page: نسخه دارای اسلش انتهایی
+- بخش Sitemaps: Temporary processing error
+
+**URL مقصد/نسخه دارای اسلش:**
+`https://amagestate.com/account/01KE3WMM44JP51M6RSFWGHSTSX/`
+
+- وضعیت: URL is on Google؛ Page is indexed
+- در Sitemapهای `sitemap-expert-1.xml` و `sitemap.xml` گزارش شده است.
+- خزش موفق و اجازه خزش و ایندکس برقرار بوده است.
+- HTTPS، Breadcrumbs و Profile page گزارش شده‌اند.
+
+**برداشت:** این نمونه با یکسان‌سازی نسخه بدون اسلش به نسخه دارای اسلش سازگار است. نسخه مقصد ایندکس شده است؛ بنابراین Not indexed بودن URL مبدأ در این مورد به‌خودی‌خود نشانه ازدست‌رفتن صفحه نیست.
+
+### نمونه دوم: مسیر Legal و اختلاف اسلش
+
+**URL مبدأ:**
+`https://amagestate.com/legal/property-area-shortage-claim-ruling`
+
+- وضعیت: URL is not on Google؛ Page with redirect
+- Last crawl: 2026-12-06 07:12:52
+- Crawl allowed: Yes؛ Page fetch: Successful؛ Indexing allowed: Yes
+- User-declared canonical و Google-selected canonical: نسخه دارای اسلش انتهایی
+- Referring page: نسخه دارای اسلش انتهایی
+- بخش Sitemaps: Temporary processing error
+
+**URL مقصد/نسخه دارای اسلش:**
+`https://amagestate.com/legal/property-area-shortage-claim-ruling/`
+
+- وضعیت: URL is on Google؛ Page is indexed
+- HTTPS و یک Breadcrumb معتبر گزارش شده‌اند.
+
+**برداشت:** این نمونه نیز با یکسان‌سازی اسلش انتهایی سازگار است و مقصد آن ایندکس شده است.
+
+### نمونه سوم: انتقال URL فارسی قدیمی به مسیر Wiki
+
+**URL مبدأ:**
+`https://amagestate.com/ماه-گرفتگی-و-ماه-خونین/`
+
+- وضعیت: URL is not on Google؛ Page with redirect
+- Last crawl: 2026-12-06 11:49:00
+- Crawl allowed: Yes؛ Page fetch: Successful؛ Indexing allowed: Yes
+- User-declared canonical و Google-selected canonical:
+  `https://amagestate.com/wiki/blood-moon-lunar-eclipse-explained/`
+- Referring pages:
+  - `/wiki/blood-moon-lunar-eclipse-explained/`
+  - `/post/blood-moon-lunar-eclipse-explained`
+  - `/daneshname/`
+- بخش Sitemaps: Temporary processing error
+
+**URL مقصد:**
+`https://amagestate.com/wiki/blood-moon-lunar-eclipse-explained/`
+
+- وضعیت: URL is on Google؛ Page is indexed
+- HTTPS، یک Breadcrumb معتبر و دو Image Metadata معتبر گزارش شده‌اند.
+
+**برداشت:** این نمونه با انتقال یک URL قدیمی یا جایگزین به نسخه مقاله در مسیر `/wiki/` سازگار است؛ بنابراین همه موارد Page with redirect ناشی از اختلاف اسلش نیستند.
+
+### جمع‌بندی نمونه‌ها و محدودیت نتیجه‌گیری
+
+| نمونه | الگوی مشاهده‌شده | وضعیت مقصد |
+|---|---|---|
+| Account | نسخه بدون اسلش به نسخه دارای اسلش | Indexed |
+| Legal | نسخه بدون اسلش به نسخه دارای اسلش | Indexed |
+| URL فارسی | URL قدیمی به نسخه مقاله در `/wiki/` | Indexed |
+
+- در هر سه نمونه، URL مبدأ در دسته Page with redirect قرار داشته و URL مقصد بررسی‌شده ایندکس بوده است.
+- دو نمونه نخست با یکسان‌سازی اسلش انتهایی سازگارند؛ نمونه سوم انتقال بین ساختارهای محتوایی را نشان می‌دهد.
+- این سه نمونه برای تعیین سهم هر الگو در کل 480,974 URL کافی نیستند و نباید به کل گزارش تعمیم داده شوند.
+- عبارت `Temporary processing error` در بخش Sitemaps برای URLهای مبدأ مشاهده شد؛ با این داده محدود نمی‌توان آن را خطای پایدار Sitemap یا علت ریدایرکت دانست.
+- URL Inspection در داده‌های ارسالی کد وضعیت HTTP (301 یا 302) و زنجیره احتمالی ریدایرکت را مشخص نکرده است؛ نوع کد هنوز تأیید نشده است.
+- ایندکس بودن مقصد، سالم بودن محتوای مقصد از نظر کیفیت یا حفظ کامل رتبه و ترافیک را به‌تنهایی اثبات نمی‌کند.
+
+### تصمیم و اقدام بعدی
+
+1. در حال حاضر ریدایرکت‌های مشاهده‌شده حذف نشوند. نسخه اصلی دارای اسلش یا URL مقصد معتبر باید حفظ شود و لینک‌های داخلی و Sitemapها به نسخه اصلی اشاره کنند.
+2. کاهش عدد Page with redirect به‌تنهایی هدف سئو نیست؛ اولویت با شناسایی ریدایرکت‌های اشتباه، مقصدهای نامرتبط، زنجیره‌ها و حلقه‌هاست.
+3. برای تعیین الگوی غالب، نمونه‌های بیشتری از مسیرهای دیگر و URLهای مبدأ با مقصدهای متفاوت بررسی شود.
+4. در صورت امکان، برای نمونه‌های منتخب کد HTTP و مقصد نهایی از دولوپر یا ابزار بررسی پاسخ سرور تأیید شود.
+
+**وضعیت بررسی:** سه نمونه بررسی شده؛ هر سه مقصد ایندکس‌شده‌اند. نتیجه فعلی صرفاً نمونه‌ای است و ممیزی کل دسته Page with redirect همچنان باز است.
