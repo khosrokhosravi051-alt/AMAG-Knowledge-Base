@@ -154,7 +154,7 @@ Insights برخی کوئری‌های مشابه را در گروه‌هایی �
 
 ## 9. منابع مرجع گوگل
 
-- Google Search Console Help — Insights report: https://support.google.com/webmasters/answer/163085ಾಗ
+- Google Search Console Help — Insights report: https://support.google.com/webmasters/
 - Google Search Central Blog — deeper AI insights (2026-12-01): https://developers.google.com/search/blog
 - Google Search Console Help — Generative AI performance report: https://support.google.com/webmasters/
 - Google Search Central Blog — Multimodal reporting (2026-09-24): https://developers.google.com/search/blog
