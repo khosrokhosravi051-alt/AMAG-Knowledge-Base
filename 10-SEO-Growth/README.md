@@ -40,8 +40,8 @@ SEO در آماگ محدود به دانشنامه نیست و تمام بخش�
 
 - [خط مبنای Insights سرچ کنسول — ۷ دسامبر ۲۰۲۶](GSC-01-Insights-Baseline-2026-12-07.md) — Snapshot کارت‌های Clicks/Impressions، Your content، گروه‌های Query، Generative AI features، کشورها، Branded traffic و منابع ورودی.
   - **وضعیت:** ثبت‌شده؛ داده‌های تاریخی و گرد‌شده، نیازمند پایش دوره‌ای.
-- [خط مبنای Performance سرچ کنسول — ۸ دسامبر ۲۰۲۶](GSC-02-Performance-Baseline-2026-12-08.md) — شاخص‌های اصلی و تفکیک Query، Page، Country، Device، Search Appearance و داده‌های روزانه.
-  - **وضعیت:** ثبت‌شده؛ Snapshot اولیه ۲۸ روزه. آموزش فیلترها و ممیزی تفصیلی در ادامه انجام می‌شود.
+- [خط مبنای Performance سرچ کنسول — ۸ دسامبر ۲۰۲۶](GSC-02-Performance-Baseline-2026-12-08.md) — شاخص‌های اصلی و تفکیک Query، Page، Country، Device، Search Appearance و داده‌های روزانه؛ به‌همراه راهنمای فیلترها و مقایسه‌ها و آزمایش Branded queries آماگ.
+  - **وضعیت:** Snapshot اولیه ۲۸ روزه ثبت‌شده؛ آموزش فیلترهای Query و آزمایش Branded تکمیل و ثبت شده است. آزمایش Non-branded و سایر ابعاد فیلتر/مقایسه همچنان باقی است.
 
 ## قاعده استفاده
 
