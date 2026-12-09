@@ -227,3 +227,142 @@ HTML ذخیره‌شده همان صفحه نیز `meta robots index, follow` و
 4. در صورت امکان، برای نمونه‌های منتخب کد HTTP و مقصد نهایی از دولوپر یا ابزار بررسی پاسخ سرور تأیید شود.
 
 **وضعیت بررسی:** سه نمونه بررسی شده؛ هر سه مقصد ایندکس‌شده‌اند. نتیجه فعلی صرفاً نمونه‌ای است و ممیزی کل دسته Page with redirect همچنان باز است.
+
+
+## 9. تکمیل نمونه‌گیری Page with redirect — 2026-12-09
+
+این بخش یافته‌های تکمیلی بررسی‌شده در 2026-12-09 را به نمونه‌های سه‌گانه بخش ۸ اضافه می‌کند. داده‌های این بخش از URL Inspection و بررسی مرورگر توسط کاربر آمده‌اند.
+
+### 9.1 پنج نمونه تکمیلی با الگوی اسلش انتهایی
+
+پس از سه نمونه تفصیلی بخش ۸، پنج URL دیگر از فهرست نمونه‌های GSC بررسی شدند. طبق گزارش کاربر، هر پنج مورد نیز از الگوی یکسان‌سازی نسخه بدون اسلش به نسخه دارای اسلش انتهایی پیروی می‌کردند.
+
+- تعداد نمونه‌های این الگو در بررسی فعلی: دست‌کم ۷ مورد (دو نمونه تفصیلی Account و Legal در بخش ۸، به‌علاوه پنج نمونه تکمیلی).
+- جزئیات URLها و مقصدهای پنج نمونه تکمیلی در یادداشت مکالمه ثبت نشده است؛ بنابراین از درج URL یا جزئیات فنی تأییدنشده خودداری می‌شود.
+- این پنج مورد گزارش کاربر هستند و در این سند به‌عنوان بررسی تفصیلی مستقل URL Inspection ثبت نمی‌شوند.
+
+### 9.2 نمونه غیرعادی: تکرار نام دامنه در مسیر URL
+
+**URL ثبت‌شده در نمونه‌های Page with redirect:**
+
+`https://amagestate.com/amagestate.com/account/01KE3WMMPY8XTT8JBA6KKNBA58/`
+
+نتایج URL Inspection:
+
+- URL is not on Google؛ Page is not indexed: Page with redirect
+- Sitemaps: No referring sitemaps detected
+- Referring pages:
+  - `https://amagestate.com/account/01KE3WMMPY8XTT8JBA6KKNBA58/`
+  - `https://amagestate.com/account/01KE3WMMPY8XTT8JBA6KKNBA58`
+- Last crawl: 2026-12-08 11:17:15
+- Crawled as: Googlebot smartphone
+- Crawl allowed: Yes
+- Page fetch: Successful
+- Indexing allowed: Yes
+- User-declared canonical و Google-selected canonical:
+  `https://amagestate.com/account/01KE3WMMPY8XTT8JBA6KKNBA58/`
+
+**URL مقصد صحیح:**
+
+`https://amagestate.com/account/01KE3WMMPY8XTT8JBA6KKNBA58/`
+
+- URL is on Google؛ Page is indexed
+- HTTPS معتبر است.
+- Breadcrumbs: یک مورد معتبر
+- Profile page: یک مورد معتبر
+
+**برداشت:** URL دارای بخش تکراری `/amagestate.com/` در مسیر است و به URL صحیح حساب کاربری مرتبط می‌شود؛ مقصد صحیح ایندکس شده است. این یک الگوی غیرعادی است، اما منشأ تولید URL هنوز مشخص نیست. وجود Referring pages به‌تنهایی محل دقیق لینک یا عامل تولید مسیر را ثابت نمی‌کند.
+
+**اقدام لازم:** در بررسی HTTP و لینک‌سازی داخلی، مشخص شود این URL چگونه ساخته یا منتشر شده است؛ از جمله بررسی لینک‌های داخلی، داده‌های ذخیره‌شده، قالب‌های URLسازی و هرگونه پردازش اشتباه URL مطلق به‌عنوان مسیر نسبی. تا پیش از یافتن منشأ، علت به بخش خاصی از کد نسبت داده نشود.
+
+### 9.3 بررسی مسیر ریشه دامنه و صفحه /overview/
+
+**URL ریشه:**
+
+`https://amagestate.com/`
+
+نتایج URL Inspection:
+
+- URL is not on Google؛ Page is not indexed: Page with redirect
+- Sitemaps: Temporary processing error
+- Referring pages ثبت‌شده:
+  1. `https://amagestate.com/account/01KJHXJ1H2262K9DK605H7Q1H3/`
+  2. `https://amagestate.com/ask/1H2S1VA3Y9X8HFX5B1AC2QJXCD/`
+  3. `https://amagestate.com/overview/`
+  4. `https://amagestate.com/account/01KJHXJ1G05569CBBJSWTC85WA/`
+  5. `https://amagestate.com/ask/00ZYVDD9W8EBN0DTZ8EC2NH1MG/`
+  6. `https://amagestate.com/ask/5FSABYGKXJ8RBNGQ20TXA63Z8A/`
+  7. `https://amagestate.com/account/01KE3WMN2B1WN4CQCGZYHHM5ZQ/`
+  8. `https://amagestate.com/account/01KJHXJ34W1X876KH2D0CX9WSY/`
+  9. `https://amagestate.com/account/01KJHXJ1P38726XM3RXFF6R0TY/`
+  10. `https://amagestate.com/account/01KE3WMP92F2EKJ3FS4FD98C59/`
+- Last crawl: 2026-12-09 03:13:14
+- Crawled as: Googlebot smartphone
+- Crawl allowed: Yes؛ Page fetch: Successful؛ Indexing allowed: Yes
+- User-declared canonical: `https://amagestate.com/overview/`
+- Google-selected canonical: `https://amagestate.com/`
+
+کاربر سه صفحه از Referring pages بالا (دو مسیر Account و یک مسیر Ask) را جداگانه بررسی کرد و گزارش داد هر سه URL در گوگل ایندکس و از نظر اطلاعات بررسی‌شده عادی بودند. این بررسی محدود به همان سه نمونه است؛ فهرست GSC حداکثر ۱۰۰۰ ردیف نمونه نمایش می‌دهد.
+
+**URL مقصد /overview:**
+
+`https://amagestate.com/overview/`
+
+- URL is on Google؛ Page is indexed
+- Referring pages شامل:
+  - `https://amagestate.com/ask/tag/ask-tag-3f6781510fb379e8/`
+  - `https://amagestate.com/ask/`
+  - `https://amagestate.com/wiki/landlord-tenant-rights-iran-guide/`
+  - `https://amagestate-client.dev.alih.net/overview/`
+  - `https://amagestate.com/`
+- Crawl time: 2026-12-09 03:13:14
+- Crawl allowed: Yes؛ Page fetch: Successful؛ Indexing allowed: Yes
+- User-declared canonical و Google-selected canonical: خود URL `/overview/`
+- HTTPS و یک Breadcrumb معتبر گزارش شده‌اند.
+- آدرس `amagestate-client.dev.alih.net` خارج از Property فعلی است؛ در نتیجه URL Inspection آن در Property آماگ قابل بررسی نیست. صرف حضور آن در Referring pages اثبات‌کننده مشکل نیست.
+
+کاربر با بازکردن URL ریشه و مسیرهای مورد بررسی در مرورگر مشاهده کرد که مقصد نهایی `https://amagestate.com/overview/` است.
+
+**برداشت فعلی:** شواهد با انتقال مسیر ریشه `/` به صفحه `/overview/` سازگارند و مقصد `/overview/` ایندکس شده و canonical خودارجاع دارد. بااین‌حال، کد HTTP واقعی (301/302/307/308)، تعداد hopها و دائمی یا موقت بودن Redirect هنوز با بررسی پاسخ HTTP تأیید نشده است. تفاوت canonical اعلام‌شده و انتخاب‌شده برای URL ریشه باید در چارچوب Redirect تفسیر شود و به‌تنهایی نشانه خطای canonical در مقصد نیست.
+
+### 9.4 پیام Temporary processing error در Sitemaps
+
+در URL Inspection چند URL مبدأ از دسته Page with redirect، از جمله نمونه‌های بخش ۸ و URL ریشه، عبارت `Temporary processing error` را در بخش Sitemaps نشان دادند.
+
+در مقابل، در بررسی مستقل گزارش اصلی Sitemaps در 2026-12-08، هر ۱۸ ردیف ثبت‌شده (۶ RSS و ۱۲ XML Sitemap) دارای وضعیت Success بودند.
+
+این دو مشاهده لزوماً متناقض نیستند؛ پیام URL Inspection یک وضعیت پردازش/نمایش مرتبط با همان URL است و به‌تنهایی شکست واقعی فایل Sitemap را ثابت نمی‌کند. علت دقیق این پیام با داده‌های فعلی مشخص نیست. وضعیت Success در گزارش اصلی Sitemaps نیز به معنی ایندکس‌شدن تمام URLهای فایل نیست.
+
+### 9.5 جمع‌بندی نمونه‌گیری تا 2026-12-09
+
+| الگو | تعداد/وضعیت مشاهده‌شده | نتیجه فعلی |
+|---|---:|---|
+| Account بدون اسلش به نسخه دارای اسلش | یک نمونه تفصیلی + پنج نمونه تکمیلی از دو گروه | مقصدها طبق بررسی‌های گزارش‌شده الگوی canonical اسلش‌دار دارند؛ پنج نمونه تکمیلی فاقد جزئیات مستقل در این سندند |
+| Legal بدون اسلش به نسخه دارای اسلش | یک نمونه تفصیلی | مقصد Indexed |
+| URL فارسی قدیمی به مسیر Wiki | یک نمونه تفصیلی | مقصد Indexed |
+| تکرار `/amagestate.com/` در مسیر Account | یک نمونه تفصیلی | URL غیرعادی به URL صحیح حساب مرتبط است؛ منشأ نامشخص |
+| ریشه دامنه به `/overview/` | یک مورد ویژه | مقصد Indexed؛ کاربر Redirect را در مرورگر مشاهده کرده؛ کد HTTP تأیید نشده |
+
+سه نمونه تفصیلی اولیه در بخش ۸، پنج نمونه تکمیلی گزارش‌شده، یک URL دارای دامنه تکراری و مورد جداگانه ریشه دامنه بررسی شده‌اند. این نمونه‌گیری نماینده آماری کل 480,974 URL نیست. جدول Examples در GSC نیز حداکثر ۱۰۰۰ ردیف را نمایش می‌دهد؛ بنابراین مشاهده‌نشدن مورد غیرعادی در نمونه‌های محدود، نبود آن در کل مجموعه را ثابت نمی‌کند.
+
+### 9.6 چک‌لیست بررسی HTTP در مرحله بعد
+
+برای نمونه‌های منتخب، با اولویت URLهای زیر بررسی فنی انجام شود:
+
+1. URLهای بدون اسلش در Account و Legal و مقصد دارای اسلش.
+2. URL قدیمی فارسی و مقصد Wiki.
+3. URL دارای مسیر تکراری `/amagestate.com/account/` و مقصد صحیح Account.
+4. مسیر ریشه `/` و مقصد `/overview/`.
+
+مواردی که باید ثبت شوند:
+
+- کد وضعیت پاسخ مبدأ: 301، 302، 307 یا 308.
+- مقدار دقیق هدر `Location` و مقصد هر مرحله.
+- تعداد hopها و وجود یا نبود زنجیره یا حلقه Redirect.
+- کد وضعیت مقصد نهایی و قابلیت دسترسی آن.
+- هماهنگی canonical مقصد با URL نهایی.
+- اینکه لینک‌های داخلی و Sitemapها به URL نهایی اشاره می‌کنند، نه نسخه‌ای که Redirect می‌شود.
+- منشأ لینک یا URL تولیدکننده مسیر تکراری `/amagestate.com/`.
+- دائمی یا موقت بودن Redirect ریشه دامنه به `/overview/` و انطباق آن با تصمیم محصول.
+
+**تصمیم موقت:** Redirectهای مشاهده‌شده صرفاً به دلیل قرارگرفتن در Page with redirect حذف یا تغییر داده نشوند. در این مرحله، مقصدهای ایندکس‌شده و الگوهای ظاهراً عمدی از موارد غیرعادی جدا شده‌اند؛ اصلاح فقط پس از تأیید پاسخ HTTP و منشأ URL انجام شود.
