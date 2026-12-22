@@ -666,3 +666,84 @@ URL:
 - شش URL ثبت‌شده در مسیر Wiki مربوط به پنج مقاله مستقل بودند؛ پنج نسخه کانونیکال این مقالات در Snapshot 2026-12-22 ایندکس‌شده گزارش شده‌اند.
 
 **محدودیت:** این داده‌ها از نمونه‌گیری URLهای مشخص آمده‌اند؛ برای تعیین وضعیت کل گروه noindex یا روند تمام URLهای Wiki کافی نیستند.
+
+
+## 13. بازبینی مجدد نمونه‌های سه گروه بررسی‌شده — 2026-12-22
+
+در ادامه Snapshot جدید Page indexing، نمونه‌های قبلاً بررسی‌شده در سه گروه Page with redirect، Not found (404) و Excluded by noindex با OpenSEO و داده URL Inspection متصل به Search Console دوباره بررسی شدند. این ابزار وضعیت ثبت‌شده در آخرین بازرسی گوگل را می‌خواند و Live Test یا درخواست HTTP زنده نیست.
+
+### 13.1 Page with redirect — بازبینی ۱۰ نمونه قبلی
+
+هر ۱۰ URL همچنان در داده URL Inspection با Coverage برابر `Page with redirect` گزارش شدند. در همه موارد robots.txt اجازه خزش داده و Page fetch برابر SUCCESSFUL بوده است.
+
+| URL مبدأ | آخرین خزش (UTC) | Canonical اعلامی و انتخابی گوگل |
+|---|---|---|
+| `/account/01KE3WMM44JP51M6RSFWGHSTSX` | 2026-12-21T15:10:47Z | نسخه دارای اسلش انتهایی |
+| `/legal/property-area-shortage-claim-ruling` | 2026-12-22T01:47:06Z | نسخه دارای اسلش انتهایی |
+| `/legal/banking-regulations-cooperation-fund` | 2026-12-06T03:40:59Z | نسخه دارای اسلش انتهایی |
+| `/account/01KJHXJ61EXB4H2F71RJZVJ2A7` | 2026-12-06T03:12:48Z | نسخه دارای اسلش انتهایی |
+| `/account/01KE3WMN6JAJYT9YMZB7EVH7Y2` | 2026-12-19T01:43:14Z | نسخه دارای اسلش انتهایی |
+| `/account/01KE3WMMG17WH5V7F5DV9PGT4T` | 2026-12-14T22:22:20Z | نسخه دارای اسلش انتهایی |
+| `/ماه-گرفتگی-و-ماه-خونین/` | 2026-12-21T23:05:23Z | `/wiki/blood-moon-lunar-eclipse-explained/` |
+| `/account/01KE3WMJ3EGG0PG7ZAR80CXHAB` | 2026-12-18T08:43:12Z | نسخه دارای اسلش انتهایی |
+| `/account/01KJHXJ3KXC0CERGFWFZ8XM7SG` | 2026-12-18T08:43:26Z | نسخه دارای اسلش انتهایی |
+| `/account/01KE3WMMM9K7CC3MD4D98GKT9P` | 2026-12-15T04:04:44Z | نسخه دارای اسلش انتهایی |
+
+**نکته:** برای نمونه `/account/01KJHXJ61EXB4H2F71RJZVJ2A7`، Google-selected canonical در نتیجه جدید بدون اسلش انتهایی گزارش شده، در حالی که user-declared canonical نسخه دارای اسلش است. این یک اختلاف میان canonical اعلامی و انتخابی است و باید جدا از الگوی معمول حذف/افزودن اسلش بررسی شود.
+
+در ۹ نمونه دیگر، canonical اعلامی و انتخابی گوگل برابر نسخه دارای اسلش انتهایی یا مقصد URL قدیمی بوده‌اند. این داده‌ها نوع پاسخ HTTP نهایی 301 یا 302 را مشخص نمی‌کنند؛ بنابراین نوع دقیق Redirect از این بررسی قابل تعیین نیست.
+
+### 13.2 Not found (404) — بازبینی ۱۰ نمونه قبلی
+
+هر ۱۰ URL پارامتری `/expert` همچنان در داده URL Inspection با Coverage برابر `Not found (404)`، Fetch برابر `NOT_FOUND` و robots برابر `ALLOWED` گزارش شدند.
+
+| نمونه | آخرین خزش (UTC) | Coverage |
+|---|---|---|
+| expert با query مهندس آب و شهر زیباشهر | 2026-12-19T15:02:08Z | Not found (404) |
+| expert با query آلودگی صوتی و شهر هشترود | 2026-12-21T16:42:47Z | Not found (404) |
+| expert با query فروشنده لوستر و شهر قصرشیرین | 2026-12-19T14:35:50Z | Not found (404) |
+| expert با query داربست فروش و شهر بهاباد | 2026-12-20T18:04:24Z | Not found (404) |
+| expert با query مهندس نقشه‌بردار و شهر قورچی‌باشی | 2026-12-20T14:33:03Z | Not found (404) |
+| expert با query وکیل دادگستری و شهر نازک‌علیا | 2026-12-20T14:52:49Z | Not found (404) |
+| expert با query تهویه مطبوع و شهر شهداد | 2026-12-19T14:14:19Z | Not found (404) |
+| expert با query کارشناس تصادف و شهر خمینی‌شهر | 2026-12-21T20:25:18Z | Not found (404) |
+| expert با query تشخیص اصالت اثرانگشت و شهر گله‌دار | 2026-12-19T14:07:55Z | Not found (404) |
+| expert با query ابزار و شهر زابل | 2026-12-20T14:04:09Z | Not found (404) |
+
+**نتیجه:** وضعیت هر ۱۰ نمونه نسبت به بررسی قبلی همچنان 404 ثبت شده است. این بازبینی استمرار الگوی نمونه‌های URL پارامتری `/expert` را تأیید می‌کند؛ نه وضعیت تمام 481,559 URL این گروه را.
+
+### 13.3 Excluded by noindex — بازبینی ۱۰ URL منتخب
+
+این ۱۰ URL شامل دو نمونه Account، پنج URL کانونیکال دانشنامه، دو نسخه بدون اسلش از URLهای دانشنامه و یک URL پیش‌نمایش Overview بودند.
+
+| URL / گروه | Coverage جدید | Indexing state | آخرین خزش (UTC) |
+|---|---|---|---|
+| `/account/4D0ZSW2A6DQYGA5GEED81PBDPR/` | Excluded by noindex | BLOCKED_BY_META_TAG | 2026-12-09T02:08:45Z |
+| `/account/215EH5N4PXVQ4AD2D6GEBZFCPY/` | Excluded by noindex | BLOCKED_BY_META_TAG | 2026-12-09T00:49:39Z |
+| `/wiki/transition-to-modern-property-registry/` | Submitted and indexed | INDEXING_ALLOWED | 2026-12-12T19:45:38Z |
+| `/wiki/area-mismatch-rescission-vs-difference/` | Submitted and indexed | INDEXING_ALLOWED | 2026-12-06T11:42:40Z |
+| `/wiki/property-defect-arsh-rescission/` | Submitted and indexed | INDEXING_ALLOWED | 2026-12-14T13:55:16Z |
+| `/wiki/joint-property-share-sale-guide/` | Submitted and indexed | INDEXING_ALLOWED | 2026-12-06T05:47:42Z |
+| `/wiki/contractual-specific-performance/` | Submitted and indexed | INDEXING_ALLOWED | 2026-12-14T20:13:05Z |
+| `/wiki/transition-to-modern-property-registry` | Excluded by noindex | BLOCKED_BY_META_TAG | 2026-12-05T12:05:30Z |
+| `/wiki/property-defect-arsh-rescission` | Page with redirect | INDEXING_ALLOWED | 2026-12-14T13:55:16Z |
+| `/overview/?p=6697&preview=true` | Excluded by noindex | BLOCKED_BY_HTTP_HEADER | 2026-12-04T13:06:16Z |
+
+**برداشت‌های محدود:**
+- دو نمونه Account همچنان در داده ثبت‌شده noindex هستند؛ این نمونه‌گیری سیاست کلی همه پروفایل‌ها را تعیین نمی‌کند.
+- هر پنج URL کانونیکال مقاله‌های دانشنامه همچنان Submitted and indexed هستند.
+- نسخه بدون اسلش مقاله transition در گروه noindex باقی مانده و canonical آن نسخه اسلش‌دار است.
+- نسخه بدون اسلش مقاله property-defect اکنون به‌عنوان Page with redirect گزارش شده و canonical آن نسخه اسلش‌دار است.
+- URL پیش‌نمایش Overview با HTTP header noindex گزارش شده است.
+
+### 13.4 جمع‌بندی بازبینی سه گروه
+
+| گروه | نمونه بازبینی‌شده | نتیجه غالب |
+|---|---:|---|
+| Page with redirect | 10 | هر 10 مورد همچنان Page with redirect |
+| Not found (404) | 10 | هر 10 مورد همچنان Not found (404) |
+| Excluded by noindex | 10 | ترکیبی: 2 Account noindex، 5 Wiki canonical indexed، 2 نسخه غیرکانونیکال با noindex/redirect، 1 preview noindex |
+
+**محدودیت روش:** این بازبینی بر اساس داده URL Inspection ثبت‌شده در Search Console از طریق OpenSEO است. زمان Last crawl نشان‌دهنده آخرین خزش ثبت‌شده گوگل است، نه زمان اجرای همین بازبینی. این ابزار وضعیت زنده HTTP را مستقلاً آزمایش نمی‌کند.
+
+**وضعیت:** نمونه‌های سه گروه قبلی در 2026-12-22 بازبینی شدند. برای ادامه ممیزی، از این پس گروه‌های بررسی‌نشده بر اساس تعداد URL در Snapshot جدید 2026-12-22 اولویت‌بندی می‌شوند.
