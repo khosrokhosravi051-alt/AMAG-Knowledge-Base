@@ -604,3 +604,65 @@ HTML ذخیره‌شده همان صفحه نیز `meta robots index, follow` و
 - برای تحلیل روند زمانی 404، نمودار GSC باید جداگانه بررسی شود؛ OpenSEO در این مرحله فقط وضعیت URLهای نمونه را تأیید کرده است.
 
 **وضعیت بررسی 404 تا 2026-12-22:** الگوی URLهای پارامتری `/expert` در نمونه‌های جدید تکرار شده و وضعیت 404 هر ۱۰ نمونه با داده URL Inspection تأیید شده است. ماهیت کل مجموعه و علت افزایش تعداد همچنان قطعی نیست.
+
+
+## 12. تکمیل URL Inspection و بررسی پنج مقاله دانشنامه — 2026-12-22
+
+این بخش وضعیت هفت URL منتخب را در داده URL Inspection متصل به Search Console از طریق OpenSEO ثبت می‌کند. این نتایج Snapshot داده URL Inspection هستند و Live Test جدید محسوب نمی‌شوند.
+
+### 12.1 وضعیت هفت URL بررسی‌شده
+
+| نوع URL | تعداد | نتیجه Coverage | Indexing state |
+|---|---:|---|---|
+| پروفایل Account نمونه | 1 | Excluded by ‘noindex’ tag | BLOCKED_BY_META_TAG |
+| پروفایل Account دیگر | 1 | Submitted and indexed | INDEXING_ALLOWED |
+| مقاله‌های کانونیکال Wiki | 5 | Submitted and indexed | INDEXING_ALLOWED |
+
+#### نمونه Account با noindex
+
+URL:
+`https://amagestate.com/account/215EH5N4PXVQ4AD2D6GEBZFCPY/`
+
+- Coverage: Excluded by ‘noindex’ tag
+- Indexing state: BLOCKED_BY_META_TAG
+- Last crawl: 2026-12-09T00:49:39Z
+- Canonical: همان URL
+
+#### نمونه Account ایندکس‌شده
+
+URL:
+`https://amagestate.com/account/01KE3WMTJD7HMR2MQP4WKH0QN5/`
+
+- Coverage: Submitted and indexed
+- Indexing state: INDEXING_ALLOWED
+- Last crawl: 2026-12-21T14:26:42Z
+- Canonical: همان URL
+
+**برداشت:** وضعیت دو نمونه Account یکسان نیست؛ بنابراین نمی‌توان وضعیت یک نمونه noindex را به تمام صفحات Account تعمیم داد. یک پروفایل نمونه در داده ثبت‌شده noindex است و پروفایل دیگر ایندکس شده است.
+
+### 12.2 وضعیت پنج URL کانونیکال دانشنامه
+
+در بررسی OpenSEO مورخ 2026-12-22، هر پنج URL کانونیکال زیر وضعیت `Submitted and indexed` و `INDEXING_ALLOWED` داشتند:
+
+| مقاله | Last crawl (UTC) | Coverage |
+|---|---|---|
+| `/wiki/transition-to-modern-property-registry/` | 2026-12-12T19:45:38Z | Submitted and indexed |
+| `/wiki/area-mismatch-rescission-vs-difference/` | 2026-12-06T11:42:40Z | Submitted and indexed |
+| `/wiki/property-defect-arsh-rescission/` | 2026-12-14T13:55:16Z | Submitted and indexed |
+| `/wiki/joint-property-share-sale-guide/` | 2026-12-06T05:47:42Z | Submitted and indexed |
+| `/wiki/contractual-specific-performance/` | 2026-12-14T20:13:05Z | Submitted and indexed |
+
+**نتیجه محدود:** پنج URL کانونیکال منتخب دانشنامه در زمان داده‌برداری OpenSEO ایندکس‌شده گزارش شده‌اند. این نتیجه درباره همین پنج URL است و نباید به تمام صفحات Wiki یا کل 213,382 URL دسته noindex تعمیم داده شود.
+
+### 12.3 پیوند با بررسی قبلی noindex
+
+در بررسی 65 URL غیر Account از نمونه‌های گروه noindex، داده OpenSEO پیش‌تر نشان داده بود:
+- 65 URL درخواست‌شده و 65 نتیجه برگشتی؛ بدون خطای درخواست.
+- 65 مورد در Coverage برابر Excluded by ‘noindex’ tag.
+- 64 مورد BLOCKED_BY_META_TAG و یک مورد BLOCKED_BY_HTTP_HEADER.
+- هر 65 مورد Fetch موفق و robots.txt برای همه ALLOWED.
+- مسیرها: 49 expert، 9 place، 6 wiki و 1 overview.
+- از 65 مورد، 13 مورد اختلاف میان canonical اعلامی و canonical انتخابی گوگل داشتند: 12 URL پارامتری expert و یک URL مختصاتی place.
+- شش URL ثبت‌شده در مسیر Wiki مربوط به پنج مقاله مستقل بودند؛ پنج نسخه کانونیکال این مقالات در Snapshot 2026-12-22 ایندکس‌شده گزارش شده‌اند.
+
+**محدودیت:** این داده‌ها از نمونه‌گیری URLهای مشخص آمده‌اند؛ برای تعیین وضعیت کل گروه noindex یا روند تمام URLهای Wiki کافی نیستند.
