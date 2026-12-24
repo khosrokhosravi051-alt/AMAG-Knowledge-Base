@@ -64,3 +64,7 @@ SEO در آماگ محدود به دانشنامه نیست و تمام بخش�
 **یادداشت پوشش:** در این تاریخ، ممیزی OpenSEO به سقف ۵۰ صفحه رسید و ۹۶۲ URL دیگر را بررسی نکرد. این گزارش ممیزی کامل دامنه نیست و Lighthouse نیز اجرا نشده است.
 
 - [بازبینی مجدد نمونه‌های Page indexing — ۲۲ دسامبر ۲۰۲۶](GSC-04-Pages-Baseline-2026-12-08.md#13-بازبینی-مجدد-نمونههای-سه-گروه-بررسیشده--2026-12-22) — بازبینی ۱۰ نمونه Page with redirect، ۱۰ نمونه 404 و ۱۰ URL منتخب از گروه noindex با داده URL Inspection.
+
+## به‌روزرسانی آرشیو — ۲۴ دسامبر ۲۰۲۶
+
+- [بررسی دسته Duplicate, Google chose different canonical than user — ۲۴ دسامبر ۲۰۲۶](GSC-04-Pages-Baseline-2026-12-08.md#14-بررسی-دسته-duplicate-google-chose-different-canonical-than-user--2026-12-24) — ثبت Snapshot گروه، تحلیل ۱۰۰۰ نمونه، بررسی محتوایی اولیه پروفایل‌ها و تصحیح Google-selected canonical یک URL بر اساس خروجی مستقیم GSC.
