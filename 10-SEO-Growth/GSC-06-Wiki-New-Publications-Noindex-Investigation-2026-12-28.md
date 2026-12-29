@@ -174,3 +174,80 @@
 **وضعیت: Open — Investigation in progress**
 
 علت ریشه‌ای هنوز مشخص نیست. شواهد فعلی یک اختلاف بین وضعیت تاریخی ثبت‌شده توسط GSC و وضعیت فعلی در Live Test را نشان می‌دهند. گام بعدی، ثبت کنترل‌شده وضعیت مقاله در لحظه انتشار و پیگیری تغییرات همان URL است؛ نه اعمال تغییرات گسترده بر کل سایت.
+
+
+## 10. آزمایش کنترل‌شده مقاله تازه «فرم ج» — 2026-12-29
+
+برای مشاهده رفتار انتشار، کشف و خزش یک URL تازه، مقاله زیر به‌عنوان نمونه جدید بررسی شد:
+
+- **عنوان:** فرم ج چیست؟ معنی فرم ج سبز و قرمز و راه اعتراض اداری و قضایی
+- **URL:** `https://amagestate.com/wiki/form-jim-housing-appeal/`
+- **زمان انتشار اعلام‌شده در پنل:** 1405/10/08 ساعت 10:35
+- **pubDate در RSS:** `Tue, 29 Dec 2026 10:38:07 +0330`
+
+### 10.1 توالی مشاهدات
+
+| زمان | منبع/آزمایش | نتیجه |
+|---|---|---|
+| بلافاصله پس از انتشار | Open SEO Crawler با User-Agent انتخابی Googlebot Smartphone | Status 200؛ Canonical self؛ Indexable: yes. ابزار در گزارش مورد استفاده، Meta Robots و Response Headers کامل را نمایش نداد. |
+| حدود 10:41 | GSC URL Inspection معمولی | URL is not on Google؛ URL unknown to Google؛ Last crawl: N/A؛ Sitemaps: No referring sitemaps detected. |
+| 10:41:47 | GSC Test Live URL | URL is available to Google؛ Page can be indexed؛ Crawl allowed: Yes؛ Page fetch: Successful؛ Indexing allowed: Yes؛ User-declared canonical همان URL. عامل تست: Google Inspection Tool smartphone. |
+| حدود 10:44 | بررسی RSS | URL و عنوان مقاله در `https://amagestate.com/feed/wiki.xml` وجود داشتند؛ pubDate برابر 10:38:07 +0330 بود. |
+| حدود 10:53 | GSC URL Inspection مجدد | همچنان URL unknown to Google؛ Last crawl: N/A؛ Sitemaps: No referring sitemaps detected. |
+| حدود 10:53 | بررسی `sitemap-wiki-1.xml` | URL مقاله در فایل پیدا نشد. |
+| حدود 10:54 | بررسی پاسخ سایت با curl | درخواست با User-Agent شبیه‌سازی‌شده Googlebot Smartphone و درخواست با User-Agent مرورگر عادی، هر دو HTTP 200 و دارای Meta Robots برابر `index, follow, max-image-preview:large` و Canonical self بودند. ETag هر دو برابر `W/"ETRXzyRNQc"` و Cache-Control هر دو برابر `s-maxage=300, stale-while-revalidate` بود. هدر X-Robots-Tag در خروجی مشاهده نشد. |
+| حدود 10:55 | درخواست با Cache-Control: no-cache | HTTP 200؛ همان ETag و Cache-Control در پاسخ. این درخواست به‌تنهایی منشأ پاسخ از کش یا مبدأ را مشخص نمی‌کند. |
+| حدود 10:56 | درخواست شرطی با If-None-Match | HTTP 304 Not Modified؛ همان ETag؛ پاسخ Cache-Control برابر `public, max-age=300, s-maxage=300`. این نتیجه فقط اعتبار ETag را نشان می‌دهد و به‌تنهایی علت یا رفتار کش در خزش گوگل را اثبات نمی‌کند. |
+| 11:48:32 | GSC URL Inspection پس از خزش عادی | Page is indexed؛ Crawled as Googlebot smartphone؛ Crawl allowed: Yes؛ Page fetch: Successful؛ Indexing allowed: Yes؛ User-declared canonical و Google-selected canonical هر دو همان URL. |
+
+### 10.2 نتیجه نهایی نمونه تازه
+
+در گزارش نهایی GSC:
+
+- **Page indexing:** Page is indexed
+- **Last crawl:** Dec 29, 2026, 11:48:32 AM
+- **Crawled as:** Googlebot smartphone
+- **Crawl allowed:** Yes
+- **Page fetch:** Successful
+- **Indexing allowed:** Yes
+- **User-declared canonical:** Inspected URL
+- **Google-selected canonical:** Inspected URL
+- **Discovery → Sitemaps:** Temporary processing error
+- **Discovery → Referring page:** None detected
+
+این گزارش ثابت می‌کند Googlebot عادی صفحه را خزش کرده و صفحه ایندکس شده است. تست لایو ساعت 10:41 را نباید با خزش عادی اشتباه گرفت؛ آن تست با Google Inspection Tool smartphone انجام شده بود.
+
+### 10.3 یافته‌های مربوط به RSS و Sitemap
+
+- مقاله در RSS دانشنامه در زمان بررسی وجود داشت.
+- مقاله در `sitemap-wiki-1.xml` در بررسی حدود ساعت 10:53 پیدا نشد.
+- با این حال، تا ساعت 11:48:32 گوگل آن را خزش و ایندکس کرده بود.
+- بنابراین، در این نمونه حضور URL در فایل `sitemap-wiki-1.xml` برای کشف و ایندکس‌شدن ضروری نبوده است؛ مسیر دقیق کشف URL از این گزارش مشخص نمی‌شود.
+- عبارت `Temporary processing error` در بخش Discovery مربوط به اطلاعات Sitemap است و مانع ایندکس‌شدن این صفحه نشده است.
+- `Referring page: None detected` به معنی اثبات نبود لینک داخلی یا خارجی نیست؛ فقط صفحه ارجاع‌دهنده‌ای در این گزارش شناسایی نشده است.
+
+### 10.4 مقایسه پاسخ‌های HTTP
+
+درخواست عادی و درخواست با User-Agent شبیه‌سازی‌شده Googlebot Smartphone، از نظر داده‌های استخراج‌شده یکسان بودند:
+
+- HTTP 200
+- Meta Robots: `index, follow, max-image-preview:large`
+- Canonical: self-referencing
+- ETag: `W/"ETRXzyRNQc"`
+- Cache-Control: `s-maxage=300, stale-while-revalidate`
+- X-Robots-Tag: در خروجی مشاهده نشد.
+
+درخواست دارای `If-None-Match` پاسخ 304 و همان ETag را برگرداند. این آزمایش‌ها رفتار فعلی پاسخ به درخواست‌های ارسال‌شده از سیستم کاربر را توصیف می‌کنند؛ User-Agent جعلی، IP واقعی Googlebot نیست و این آزمایش‌ها پاسخ دریافتی Googlebot واقعی در خزش‌های گذشته را اثبات نمی‌کنند.
+
+### 10.5 محدودیت استنتاج و اثر بر فرضیه‌ها
+
+1. مقاله تازه با وجود غیبت در `sitemap-wiki-1.xml` در زمان بررسی، بعداً توسط Googlebot smartphone خزش و ایندکس شد. پس نبودن در این Sitemap به‌تنهایی مانع ایندکس نیست.
+2. RSS مقاله را در خود داشت؛ اما شواهد فعلی نشان نمی‌دهند گوگل دقیقاً از RSS آن را کشف کرده است.
+3. GSC در گزارش نهایی، `Temporary processing error` برای Sitemaps نشان داد؛ این خطا در این نمونه مانع خزش و ایندکس نشد.
+4. پاسخ فعلی سایت در درخواست‌های آزمایش‌شده دارای index و Canonical صحیح بود. این موضوع احتمال تفاوت پاسخ بر اساس دو User-Agent آزمایش‌شده را در همان زمان کاهش می‌دهد، اما رفتار تاریخی یا پاسخ به IP واقعی Googlebot را رد نمی‌کند.
+5. فاصله زمانی انتشار تا Last crawl عادی حدود 1 ساعت و 13 دقیقه بود. این فقط یک مشاهده برای یک URL است و نباید به‌عنوان SLA یا سرعت معمول خزش آماگ تعمیم داده شود.
+6. قطع برق و وقفه ارتباط کاربر با اینترنت تقریباً هم‌زمان با فاصله انتظار برای خزش بوده است؛ هیچ شاهدی وجود ندارد که این قطعی علت خزش یا ایندکس‌شدن بوده باشد.
+
+**وضعیت این نمونه:** Indexed؛ خزش عادی موفق در 2026-12-29 ساعت 11:48:32.
+
+**اثر بر پرونده اصلی:** این آزمایش یک نمونه سالم از انتشار تا خزش و ایندکس را مستند می‌کند، اما علت تاریخی noindex در چهار مقاله قبلی را مشخص نمی‌کند. پرونده اصلی همچنان باز است.
