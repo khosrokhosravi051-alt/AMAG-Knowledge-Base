@@ -251,3 +251,178 @@
 **وضعیت این نمونه:** Indexed؛ خزش عادی موفق در 2026-12-29 ساعت 11:48:32.
 
 **اثر بر پرونده اصلی:** این آزمایش یک نمونه سالم از انتشار تا خزش و ایندکس را مستند می‌کند، اما علت تاریخی noindex در چهار مقاله قبلی را مشخص نمی‌کند. پرونده اصلی همچنان باز است.
+
+
+## 11. ثبت جزئیات اجرایی و خروجی‌های ترمینال آزمایش 2026-12-29
+
+این بخش برای حفظ جزئیات اجرای آزمایش اضافه شده است. هدف فقط ثبت نتیجه نهایی نیست؛ دستورهای اجراشده، مقادیر ورودی، خروجی خام مهم و محدودیت هر آزمایش نیز باید قابل بازیابی باشند.
+
+### 11.1 بررسی حضور مقاله تازه در RSS
+
+مقاله در خروجی فید `https://amagestate.com/feed/wiki.xml` به شکل زیر مشاهده شد:
+
+```xml
+<item>
+<title>فرم ج چیست؟ معنی فرم ج سبز و قرمز و راه اعتراض اداری و قضایی</title>
+<link>https://amagestate.com/wiki/form-jim-housing-appeal/</link>
+<guid>https://amagestate.com/wiki/form-jim-housing-appeal/</guid>
+<pubDate>Tue, 29 Dec 2026 10:38:07 +0330</pubDate>
+```
+
+این خروجی نشان می‌دهد در زمان مشاهده، عنوان، URL، GUID و pubDate مقاله در RSS حضور داشته‌اند. زمان pubDate حدود سه دقیقه پس از زمان انتشار اعلام‌شده در پنل (10:35) است.
+
+### 11.2 دستور بررسی Sitemap اصلی مقاله تازه
+
+دستور اجراشده برای دریافت فایل و جست‌وجوی URL:
+
+```bash
+curl -fsSL "https://amagestate.com/sitemap-wiki-1.xml" -o wiki-sitemap.xml
+grep -F "form-jim-housing-appeal" wiki-sitemap.xml
+```
+
+در بررسی حدود ساعت 10:53، URL مقاله در فایل دریافت‌شده پیدا نشد. این نتیجه مربوط به همان snapshot دریافت‌شده در آن زمان است؛ برای دانستن وضعیت فعلی Sitemap باید فایل دوباره از سرور دریافت شود. فایل محلی قدیمی `wiki-sitemap.xml` به‌تنهایی وضعیت فعلی Sitemap را نشان نمی‌دهد.
+
+### 11.3 دستور بررسی چهار مقاله دارای سابقه noindex در Sitemap
+
+دستور اجراشده:
+
+```bash
+URLS=(
+"property-deed-types-official-ordinary"
+"property-plan-18-months-5-years"
+"expropriation-appeal-deadline"
+"housing-land-registration-dey-1405"
+)
+
+curl -fsSL "https://amagestate.com/sitemap-wiki-1.xml" -o wiki-sitemap.xml
+
+for slug in "${URLS[@]}"; do
+  if grep -Fq "$slug" wiki-sitemap.xml; then
+    echo "FOUND: $slug"
+  else
+    echo "NOT FOUND: $slug"
+  fi
+done
+```
+
+خروجی واقعی ترمینال:
+
+```text
+FOUND: property-deed-types-official-ordinary
+FOUND: property-plan-18-months-5-years
+FOUND: expropriation-appeal-deadline
+FOUND: housing-land-registration-dey-1405
+```
+
+**نتیجه:** هر چهار URL دارای سابقه noindex در snapshot دریافت‌شده از `sitemap-wiki-1.xml` حضور داشته‌اند. این یافته، فرضیه «غیبت هر چهار مقاله از Sitemap» را رد می‌کند؛ اما به‌تنهایی ثابت نمی‌کند که در زمان خزش تاریخی Googlebot نیز در Sitemap بوده‌اند یا گوگل Sitemap را در آن زمان پردازش کرده است.
+
+### 11.4 دستورهای مقایسه پاسخ Googlebot شبیه‌سازی‌شده و مرورگر عادی
+
+دو درخواست اجرا شد؛ یکی با User-Agent شبیه‌سازی‌شده Googlebot smartphone و دیگری با User-Agent مرورگر دسکتاپ:
+
+```bash
+URL="https://amagestate.com/wiki/form-jim-housing-appeal/"
+
+curl -sS -A "Mozilla/5.0 (Linux; Android 10; Pixel 3 XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" -D googlebot-headers.txt -o googlebot.html "$URL"
+
+curl -sS -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" -D browser-headers.txt -o browser.html "$URL"
+```
+
+دستور استخراج هدرهای مهم، Meta Robots و Canonical:
+
+```bash
+echo "=== GOOGLEBOT ==="
+grep -Ei 'HTTP/|cache-control|x-robots-tag|content-type|age|etag' googlebot-headers.txt
+grep -Eio '<meta[^>]+name=["'\'']robots["'\''][^>]*>|<link[^>]+canonical[^>]*>' googlebot.html
+
+echo "=== BROWSER ==="
+grep -Ei 'HTTP/|cache-control|x-robots-tag|content-type|age|etag' browser-headers.txt
+grep -Eio '<meta[^>]+name=["'\'']robots["'\''][^>]*>|<link[^>]+canonical[^>]*>' browser.html
+```
+
+خروجی واقعی مهم:
+
+```text
+=== GOOGLEBOT ===
+HTTP/2 200
+content-type: text/html;charset=utf-8
+etag: W/"ETRXzyRNQc"
+cache-control: s-maxage=300, stale-while-revalidate
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amagestate.com/wiki/form-jim-housing-appeal/">
+
+=== BROWSER ===
+HTTP/2 200
+content-type: text/html;charset=utf-8
+etag: W/"ETRXzyRNQc"
+cache-control: s-maxage=300, stale-while-revalidate
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amagestate.com/wiki/form-jim-housing-appeal/">
+```
+
+در خروجی کامل، هر دو پاسخ همچنین `strict-transport-security` و `x-content-type-options: nosniff` داشتند. کوکی `amag_client_id` در هر درخواست مقدار جداگانه داشت. هدر `X-Robots-Tag` در خروجی فیلترشده مشاهده نشد.
+
+**محدودیت:** این درخواست‌ها از سیستم کاربر ارسال شده‌اند. User-Agent فقط جعل شده و IP درخواست، IP تأییدشده Googlebot نیست. بنابراین این آزمایش مقایسه رفتار فعلی سایت در برابر دو User-Agent را نشان می‌دهد، نه پاسخ تاریخی یا پاسخ Googlebot واقعی.
+
+### 11.5 درخواست Cache-Control: no-cache
+
+دستور اجراشده:
+
+```bash
+curl -sS -A "Mozilla/5.0 (Linux; Android 10; Pixel 3 XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" \
+-D cache-headers.txt -o /dev/null \
+-H "Cache-Control: no-cache" \
+"https://amagestate.com/wiki/form-jim-housing-appeal/"
+
+grep -Ei 'HTTP/|cache-control|age:|etag|x-cache|via|date:' cache-headers.txt
+```
+
+خروجی واقعی:
+
+```text
+HTTP/2 200
+date: Tue, 29 Dec 2026 07:20:22 GMT
+etag: W/"ETRXzyRNQc"
+cache-control: s-maxage=300, stale-while-revalidate
+```
+
+این درخواست با همان ETag و Cache-Control پاسخ گرفت. وجود `Cache-Control: no-cache` در درخواست، الزاماً به معنی تغییر هدر Cache-Control پاسخ نیست. در خروجی، `Age`، `X-Cache` و `Via` مشاهده نشدند؛ نبود این هدرها به‌تنهایی ثابت نمی‌کند پاسخ از کش عبور نکرده است.
+
+### 11.6 درخواست شرطی If-None-Match
+
+دستور اجراشده:
+
+```bash
+curl -sS -A "Mozilla/5.0 (Linux; Android 10; Pixel 3 XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" \
+-D etag-headers.txt -o /dev/null \
+-H 'If-None-Match: W/"ETRXzyRNQc"' \
+"https://amagestate.com/wiki/form-jim-housing-appeal/"
+
+grep -Ei 'HTTP/|date:|etag|cache-control|age:|x-cache|via' etag-headers.txt
+```
+
+خروجی واقعی:
+
+```text
+HTTP/2 304
+date: Tue, 29 Dec 2026 07:20:53 GMT
+etag: W/"ETRXzyRNQc"
+cache-control: public, max-age=300, s-maxage=300
+```
+
+**تفسیر محدود:** سرور ETag ارسالی را معتبر دانسته و پاسخ 304 Not Modified داده است. تفاوت مقدار Cache-Control بین پاسخ 200 و 304 ثبت می‌شود، اما به‌تنهایی نشانه خطا یا اثبات ارائه نسخه stale نیست. پاسخ 304 بدنه HTML ندارد و از آن نمی‌توان Meta Robots را استخراج کرد.
+
+### 11.7 تفکیک ساعت محلی و ساعت هدر HTTP
+
+در گزارش GSC، زمان خزش عادی به‌صورت `Dec 29, 2026, 11:48:32 AM` نمایش داده شد. در خروجی curl، هدر Date برابر `Tue, 29 Dec 2026 07:20:22 GMT` و در درخواست شرطی `07:20:53 GMT` بود. این زمان‌ها در قالب‌های زمانی متفاوت گزارش شده‌اند و نباید بدون تبدیل منطقه زمانی با یکدیگر مقایسه شوند.
+
+### 11.8 نتیجه‌ای که این مجموعه آزمایش‌ها مجاز می‌کند
+
+- چهار URL قدیمی دارای سابقه noindex در Sitemap اصلیِ دریافت‌شده وجود داشتند.
+- URL مقاله تازه در RSS وجود داشت و در snapshot اولیه Sitemap اصلی پیدا نشد.
+- مقاله تازه، با وجود پیدا نشدن در Sitemap در آن snapshot، بعداً توسط Googlebot smartphone خزش و ایندکس شد.
+- در درخواست‌های HTTP انجام‌شده از سیستم کاربر، پاسخ Googlebot شبیه‌سازی‌شده و مرورگر عادی از نظر Status، ETag، Cache-Control، Meta Robots و Canonical یکسان بود.
+- سرور به درخواست شرطی با ETag پاسخ 304 داد.
+- هیچ‌یک از این موارد علت ریشه‌ای noindex تاریخی چهار مقاله قدیمی را تعیین نمی‌کند.
+
+این بخش، ثبت جزئیات آزمایش انجام‌شده است و جایگزین گزارش اصلی یا نتیجه‌گیری‌های محتاطانه بخش‌های قبل نیست.
