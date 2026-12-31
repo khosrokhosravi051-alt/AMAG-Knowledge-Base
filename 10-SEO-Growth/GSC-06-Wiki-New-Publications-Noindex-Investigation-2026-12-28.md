@@ -706,7 +706,7 @@ cache-control: s-maxage=300, stale-while-revalidate
     grep -Ei 'HTTP/|date:|content-type|cache-control|etag|x-robots-tag|age|via|x-cache' notfound-headers.txt
 
     echo "=== TITLE / ROBOTS / CANONICAL ==="
-    grep -oiE '<title[^>]*>[^<]*</title>|<meta[^>]+name=["'"]robots["'"][^>]*>|<link[^>]+rel=["'"]canonical["'"][^>]*>' notfound.html
+    grep -oiE "<title[^>]*>[^<]*</title>|<meta[^>]+robots[^>]*>|<link[^>]+canonical[^>]*>" notfound.html
 
     echo "=== PAGE TEXT MARKERS ==="
     grep -ioE '.{0,80}(not found|404|پیدا نشد|یافت نشد|خطا).{0,120}' notfound.html | head -10
